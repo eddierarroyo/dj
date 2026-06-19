@@ -1,0 +1,447 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:
+radial-gradient(circle at top,#1a1a1a,#050505);
+color:white;
+min-height:100vh;
+padding:20px;
+overflow-x:hidden;
+}
+
+h1{
+text-align:center;
+margin-bottom:25px;
+font-size:3rem;
+letter-spacing:4px;
+text-transform:uppercase;
+color:#00e5ff;
+text-shadow:
+0 0 10px #00e5ff,
+0 0 30px #00e5ff;
+}
+
+.contenedor{
+display:grid;
+grid-template-columns:1fr 300px 1fr;
+gap:25px;
+max-width:1800px;
+margin:auto;
+}
+
+.deck{
+background:rgba(20,20,20,.95);
+border-radius:25px;
+padding:25px;
+box-shadow:
+0 0 25px rgba(0,229,255,.15),
+0 0 80px rgba(0,0,0,.8);
+border:1px solid rgba(255,255,255,.05);
+}
+
+.mixer{
+background:rgba(15,15,15,.98);
+border-radius:25px;
+padding:20px;
+box-shadow:
+0 0 30px rgba(255,140,0,.2);
+}
+
+.vinyl{
+width:min(320px,100%);
+height:auto;
+aspect-ratio:1/1;
+display:block;
+margin:auto;
+border-radius:50%;
+cursor:pointer;
+transition:.4s;
+filter:
+drop-shadow(0 0 15px #00e5ff)
+drop-shadow(0 0 35px rgba(0,229,255,.5));
+}
+.vinyl:hover{
+transform:scale(1.05);
+}
+
+.playing{
+animation:spin 1.5s linear infinite;
+}
+
+@keyframes spin{
+
+from{
+transform:rotate(0deg);
+}
+
+to{
+transform:rotate(360deg);
+}
+
+}
+
+.waveform{
+height:100px;
+margin-top:20px;
+border-radius:12px;
+background:
+linear-gradient(
+90deg,
+#00e5ff,
+#00ff99,
+#00e5ff
+);
+opacity:.25;
+}
+
+.controles{
+margin-top:20px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+button{
+border:none;
+padding:12px;
+font-weight:bold;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+}
+
+.play{
+background:#00c853;
+color:white;
+}
+
+.pause{
+background:#ff1744;
+color:white;
+}
+
+.cue{
+background:#2979ff;
+color:white;
+}
+
+.loop{
+background:#aa00ff;
+color:white;
+}
+
+button:hover{
+transform:translateY(-3px);
+filter:brightness(1.2);
+}
+
+input[type=file]{
+width:100%;
+margin-top:15px;
+padding:12px;
+border-radius:10px;
+background:#111;
+color:white;
+border:1px solid #333;
+}
+
+label{
+display:block;
+margin-top:15px;
+margin-bottom:5px;
+color:#aaa;
+}
+
+input[type=range]{
+width:100%;
+height:8px;
+appearance:none;
+background:#333;
+border-radius:10px;
+}
+
+input[type=range]::-webkit-slider-thumb{
+appearance:none;
+width:20px;
+height:20px;
+border-radius:50%;
+background:#00e5ff;
+box-shadow:0 0 15px #00e5ff;
+cursor:pointer;
+}
+
+.mixer h2{
+text-align:center;
+margin-bottom:20px;
+color:#ff9100;
+}
+
+.vumeter{
+height:220px;
+width:40px;
+margin:auto;
+border-radius:10px;
+background:#111;
+overflow:hidden;
+position:relative;
+}
+
+.vumeter::after{
+content:"";
+position:absolute;
+bottom:0;
+width:100%;
+height:70%;
+background:
+linear-gradient(
+to top,
+#00ff00,
+#ffff00,
+#ff0000
+);
+animation:meter 1s infinite alternate;
+}
+
+@keyframes meter{
+
+from{
+height:30%;
+}
+
+to{
+height:95%;
+}
+
+}
+
+.crossfader{
+margin-top:30px;
+}
+
+@media(max-width:1200px){
+
+.contenedor{
+grid-template-columns:1fr;
+}
+
+.mixer{
+order:2;
+}
+
+}
+
+#timeA,
+#timeB{
+    margin-top:10px;
+    text-align:center;
+    font-size:16px;
+    font-weight:bold;
+    color:#00d4ff;
+    text-shadow:
+    0 0 10px #00d4ff;
+}
+
+#progressA,
+#progressB{
+    width:100%;
+    height:14px;
+    appearance:none;
+    background:
+    repeating-linear-gradient(
+        90deg,
+        #00d4ff 0px,
+        #00d4ff 3px,
+        #111 3px,
+        #111 6px
+    );
+    border-radius:20px;
+    border:1px solid #00d4ff;
+    box-shadow:
+    0 0 15px rgba(0,212,255,.5);
+}
+
+
+.biblioteca{
+width:90%;
+max-width:1200px;
+margin:20px auto;
+background:#1b1b1b;
+padding:20px;
+border-radius:15px;
+}
+
+#listaCanciones{
+margin-top:15px;
+max-height:300px;
+overflow-y:auto;
+}
+
+.cancion{
+padding:10px;
+margin:5px 0;
+background:#2b2b2b;
+border-radius:8px;
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+align-items:center;
+transition:.3s;
+}
+
+.cancion:hover{
+background:#00d4ff;
+color:black;
+}
+
+
+
+
+
+
+
+#songNameA,
+#songNameB{
+margin-top:10px;
+padding:10px;
+background:#111;
+border-radius:8px;
+font-size:14px;
+color:#fff;
+word-break:break-word;
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media screen and (max-width:1024px){
+
+.contenedor{
+grid-template-columns:1fr;
+gap:20px;
+}
+
+.mixer{
+order:2;
+}
+
+.deck{
+width:100%;
+}
+
+.vinyl{
+width:280px;
+height:280px;
+}
+
+h1{
+font-size:2.2rem;
+}
+
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media screen and (max-width:768px){
+
+body{
+padding:10px;
+}
+
+h1{
+font-size:1.8rem;
+letter-spacing:1px;
+}
+
+.biblioteca{
+width:100%;
+padding:15px;
+}
+
+.deck,
+.mixer{
+padding:15px;
+border-radius:15px;
+}
+
+.vinyl{
+width:220px;
+height:220px;
+}
+
+button{
+width:100%;
+margin-top:8px;
+font-size:14px;
+}
+
+#songNameA,
+#songNameB{
+font-size:13px;
+}
+
+}
+
+/* =========================
+   CELULARES PEQUEÑOS
+========================= */
+
+@media screen and (max-width:480px){
+
+h1{
+font-size:1.4rem;
+}
+
+.vinyl{
+width:180px;
+height:180px;
+}
+
+.deck h2,
+.mixer h2{
+font-size:18px;
+}
+
+label{
+font-size:13px;
+}
+
+#timeA,
+#timeB{
+font-size:13px;
+}
+
+button{
+padding:10px;
+font-size:13px;
+}
+
+input[type=range]{
+height:6px;
+}
+
+}
+
+/* =========================
+   PANTALLAS GRANDES
+========================= */
+
+@media screen and (min-width:1600px){
+
+.contenedor{
+max-width:1900px;
+}
+
+.vinyl{
+width:380px;
+height:380px;
+}
+
+}
